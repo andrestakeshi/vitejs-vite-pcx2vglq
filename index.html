@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AR.js Optimizado Móvil</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+</head>
+
+<body style="margin:0; overflow:hidden;">
+
+<a-scene
+  embedded
+  vr-mode-ui="enabled: false"
+  arjs="
+    sourceType: webcam;
+    trackingMethod: best;
+    debugUIEnabled: false;
+  "
+  renderer="
+    antialias: false;
+    precision: mediump;
+  "
+>
+
+  <!-- MODELO -->
+  <a-assets>
+    <a-asset-item id="modelo" src="modelo.glb"></a-asset-item>
+  </a-assets>
+
+  <!-- QR PERSONALIZADO -->
+  <a-marker
+    type="pattern"
+    url="qr.patt"
+    smooth="true"
+    smoothCount="5"
+    smoothTolerance="0.01"
+    smoothThreshold="2"
+  >
+    <a-entity
+      gltf-model="#modelo"
+      scale="0.25 0.25 0.25"
+      position="0 0 0"
+      rotation="0 180 0">
+    </a-entity>
+  </a-marker>
+
+  <a-entity camera></a-entity>
+
+</a-scene>
+
+</body>
+</html>
